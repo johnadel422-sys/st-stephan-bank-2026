@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<title>بنك حصة الشهيد أسطفانوس</title>
+<style>
+body{font-family:Arial;background:#f6f1ea;text-align:center}
+h1{color:#8b0000}
+img{width:220px;border-radius:50%}
+table{margin:auto;border-collapse:collapse;width:70%;background:white}
+th,td{border:1px solid #ccc;padding:8px}
+th{background:#8b0000;color:white}
+</style></head><body>
+<h1>🏦 بنك حصة الشهيد أسطفانوس</h1>
+<img src="saint.webp">
+<h2>قائمة الأطفال والأرصدة</h2>
+<table id="t"><tr><th>الاسم</th><th>الرصيد</th></tr></table>
+<script>
+let data=JSON.parse(localStorage.getItem("bank")||"[]");
+data.sort((a,b)=>b.balance-a.balance);
+let t=document.getElementById("t");
+data.forEach(x=>t.innerHTML+=`<tr><td>${x.name}</td><td>${x.balance}</td></tr>`);
+</script></body></html>
